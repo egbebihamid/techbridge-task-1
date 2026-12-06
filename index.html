@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100e" />
+    <meta name="description" content="TechBridge helps aspiring technologists build practical skills through focused learning and real project experience." />
+    <title>TechBridge | Bridging Learning to Real-World Experience</title>
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <!-- ======================================================
+           1. TOP ANNOUNCEMENT BAR (green strip at the very top)
+           ====================================================== -->
+      <div class="topline">
+        <span class="topline-dot"></span>
+        Applications for the practical internship are open
+        <a href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+           target="_blank"
+           rel="noreferrer">
+          Apply now <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- ======================================================
+           2. HEADER / NAVIGATION BAR
+           ====================================================== -->
+      <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+
+          <!-- Logo: links back to the top of the page -->
+          <a class="brand" href="#top" aria-label="TechBridge home">
+            <img class="brand-logo" src="./images/techbridge-logo.png" alt="TechBridge" />
+          </a>
+
+          <!-- Mobile menu trick: a hidden checkbox + a label (the hamburger icon).
+               Clicking the label ticks the checkbox, and the CSS shows the menu. -->
+          <input class="menu-checkbox" type="checkbox" id="menu-toggle" />
+          <label class="menu-toggle" for="menu-toggle">
+            <!-- Three spans = the three lines of the hamburger icon -->
+            <span></span>
+            <span></span>
+            <span></span>
+            <!-- Text for screen readers only -->
+            <span class="sr-only">Open menu</span>
+          </label>
+
+          <!-- Navigation links. The #about, #programs... links jump to
+               the section that has the matching id further down. -->
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#programs">Programs</a>
+            <a href="#internship">Internship</a>
+            <a href="#community">Community</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-cta"
+               href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+               target="_blank"
+               rel="noreferrer">
+              Apply for internship <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Dark / light mode switch -->
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </button>
+
+        </nav>
+      </header>
+
+      <!-- ======================================================
+           MAIN CONTENT
+           ====================================================== -->
+      <main id="top">
+        <!-- ====================================================
+             3. HERO SECTION (big intro area)
+             Left: text and buttons. Right: decorative graphic.
+             ==================================================== -->
+        <section class="hero container">
+
+          <!-- LEFT SIDE: text -->
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> TechBridge / Practical tech education</div>
+
+            <h1>
+              Bridging Learning<br />
+              <em>to Real-World Experience.</em>  <!-- <em> is styled green -->
+            </h1>
+
+            <p class="hero-text">
+              TechBridge helps aspiring technologists turn curiosity into practical confidence through focused learning and real project experience.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary"
+                 href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+                 target="_blank"
+                 rel="noreferrer">
+                Start your application <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="#programs">
+                Explore programs <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="hero-note">
+              <span aria-hidden="true">✓</span> Learn with direction. Build with purpose.
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: decorative visual built from layered shapes -->
+          <div class="hero-visual" aria-label="TechBridge learning journey illustration">
+            <div class="visual-grid"></div>            <!-- faint grid background -->
+            <div class="visual-orbit orbit-one"></div> <!-- tilted ellipse 1 -->
+            <div class="visual-orbit orbit-two"></div> <!-- tilted ellipse 2 -->
+
+            <!-- Center circle with the logo image -->
+            <div class="visual-core">
+              <img src="./images/techbridge-logo.png" alt="TechBridge logo" />
+              <div class="core-caption">Learn / Build / Connect</div>
+            </div>
+
+            <!-- Floating card (top) -->
+            <div class="float-card float-top">
+              <span class="float-icon green-icon" aria-hidden="true">✦</span>
+              <span>
+                <strong>30 days</strong>
+                <small>of doing, not just watching</small>
+              </span>
+            </div>
+
+            <!-- Floating card (bottom) -->
+            <div class="float-card float-bottom">
+              <span class="float-icon blue-icon" aria-hidden="true">⌁</span>
+              <span>
+                <strong>One community</strong>
+                <small>built to help you move forward</small>
+              </span>
+            </div>
+
+            <div class="visual-label">TB / 01</div>
+          </div>
+
+        </section>
+
+        <!-- ====================================================
+             4. SIGNAL STRIP (thin text bar under the hero)
+             ==================================================== -->
+        <section class="signal-strip" aria-label="TechBridge approach">
+          <div class="container signal-inner">
+            <p>From first question <span>→</span> to first real project</p>
+            <div class="signal-rule"></div>   <!-- thin line between the two texts -->
+            <p class="signal-muted">A practical path into tech</p>
+          </div>
+        </section>
+
+        <!-- ====================================================
+             5. ABOUT SECTION (the "About" nav link scrolls here)
+             Left: heading. Right: paragraph text.
+             ==================================================== -->
+        <section class="section container story-section" id="about">
+
+          <div class="section-intro">
+            <div class="section-kicker">01 / About TechBridge</div>
+            <h2>
+              Momentum starts<br />
+              <span>with a first step.</span>
+            </h2>
+          </div>
+
+          <div class="story-copy">
+            <p class="lead-copy">Technology moves quickly. Your learning should move with intention.</p>
+            <p>
+              TechBridge is a practical learning community for people ready to develop relevant digital skills, work through real challenges, and make their next move with more clarity.
+            </p>
+            <p>
+              TechBridge by Baselink Services Limited currently offers two programs, Data Analytics and Web Development, along with a 30-day practical internship built around hands-on, project-based work.
+            </p>
+            <p>
+              It is for aspiring technologists and learners who want practical experience. Apply through the official application form, then join the TechBridge WhatsApp community to learn alongside others.
+            </p>
+            <a class="arrow-link" href="#internship">
+              See how we learn <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </section>
+
+        <!-- ====================================================
+             6. PROGRAMS SECTION (two cards)
+             ==================================================== -->
+        <section class="section programs-section" id="programs">
+          <div class="container">
+
+            <!-- Heading row: title on the left, small note on the right -->
+            <div class="section-heading-row">
+              <div>
+                <div class="section-kicker">02 / Programs</div>
+                <h2>
+                  Choose your<br />
+                  <span>starting point.</span>
+                </h2>
+              </div>
+              <p class="heading-aside">
+                Two current programs.<br />
+                Built for aspiring technologists<br />
+                and learners.
+              </p>
+            </div>
+
+            <!-- The two cards sit side by side in a grid -->
+            <div class="program-grid">
+
+              <!-- CARD 1: Data Analytics (green) -->
+              <article class="program-card green">
+                <div class="card-topline">
+                  <span>01</span>
+                  <span class="card-symbol" aria-hidden="true">▥</span>
+                </div>
+
+                <div class="program-content">
+                  <h3>Data Analytics</h3>
+                  <p>Turn raw information into clear stories, useful insight, and better decisions.</p>
+                </div>
+
+                <ul>
+                  <li><span aria-hidden="true">✓</span> Current TechBridge program</li>
+                  <li><span aria-hidden="true">✓</span> Practical, project-based</li>
+                  <li><span aria-hidden="true">✓</span> Apply via the official form</li>
+                </ul>
+
+                <a class="card-link"
+                   href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+                   target="_blank"
+                   rel="noreferrer">
+                  Apply to this path <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+
+              <!-- CARD 2: Web Development (blue) -->
+              <article class="program-card blue">
+                <div class="card-topline">
+                  <span>02</span>
+                  <!-- &lt;/&gt; shows as the symbol </>  -->
+                  <span class="card-symbol" aria-hidden="true">&lt;/&gt;</span>
+                </div>
+
+                <div class="program-content">
+                  <h3>Web Development</h3>
+                  <p>Learn to shape ideas into responsive digital experiences people can use.</p>
+                </div>
+
+                <ul>
+                  <li><span aria-hidden="true">✓</span> Current TechBridge program</li>
+                  <li><span aria-hidden="true">✓</span> Practical, project-based</li>
+                  <li><span aria-hidden="true">✓</span> Apply via the official form</li>
+                </ul>
+
+                <a class="card-link"
+                   href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+                   target="_blank"
+                   rel="noreferrer">
+                  Apply to this path <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================
+             7. INTERNSHIP SECTION
+             Left: text and button. Right: timeline card.
+             ==================================================== -->
+        <section class="section internship-section" id="internship">
+          <div class="container internship-layout">
+
+            <!-- LEFT: text -->
+            <div class="internship-copy">
+              <div class="section-kicker">03 / The internship</div>
+              <h2>
+                Thirty days<br />
+                <span>to make it real.</span>
+              </h2>
+
+              <p class="lead-copy">
+                A 30-day practical internship built around momentum and meaningful project work.
+              </p>
+              <p>
+                Show up, learn by doing, and leave with a stronger sense of what you can create. Participants who successfully complete the internship and perform well may receive a recommendation letter.
+              </p>
+
+              <a class="button button-primary"
+                 href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+                 target="_blank"
+                 rel="noreferrer">
+                Apply for the 30-day internship <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- RIGHT: timeline card -->
+            <div class="internship-card">
+
+              <div class="internship-card-header">
+                <span>INTERNSHIP / 30</span>
+                <span aria-hidden="true">◷</span>
+              </div>
+
+              <!-- Four highlights. Items with class "active" get a glowing green dot. -->
+              <div class="timeline">
+
+                <div class="timeline-item active">
+                  <span class="timeline-dot"></span>
+                  <div>
+                    <strong>30 days</strong>
+                    <small>A practical internship</small>
+                  </div>
+                </div>
+
+                <div class="timeline-item active">
+                  <span class="timeline-dot"></span>
+                  <div>
+                    <strong>Project-based</strong>
+                    <small>Practical, hands-on project work</small>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <span class="timeline-dot"></span>
+                  <div>
+                    <strong>Community</strong>
+                    <small>Join the TechBridge WhatsApp community</small>
+                  </div>
+                </div>
+
+                <!-- "final" is the last step (no connecting line after it) -->
+                <div class="timeline-item final">
+                  <span class="timeline-dot"></span>
+                  <div>
+                    <strong>Recommendation letter</strong>
+                    <small>Possible, based on successful participation and performance</small>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="card-footer-note">
+                <span aria-hidden="true">◇</span> Your next chapter can start here.
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ====================================================
+             8. COMMUNITY SECTION (big green panel)
+             Left: decorative art. Right: text and WhatsApp button.
+             ==================================================== -->
+        <section class="section community-section" id="community">
+          <div class="container community-panel">
+
+            <!-- LEFT: decorative art made of circles, lines and tags -->
+            <div class="community-art">
+              <div class="community-circle" aria-hidden="true">◌</div>
+
+              <span class="art-line line-a"></span>
+              <span class="art-line line-b"></span>
+              <span class="art-line line-c"></span>
+
+              <span class="art-tag tag-a">learn</span>
+              <span class="art-tag tag-b">share</span>
+              <span class="art-tag tag-c">grow</span>
+            </div>
+
+            <!-- RIGHT: text -->
+            <div class="community-copy">
+              <div class="section-kicker">04 / Community</div>
+              <!-- &rsquo; shows as a curly apostrophe (’) -->
+              <h2>
+                Don&rsquo;t learn<br />
+                <span>alone.</span>
+              </h2>
+              <p>
+                Join the TechBridge WhatsApp community for updates, encouragement, and a place to keep moving with people on a similar path.
+              </p>
+              <a class="button button-light"
+                 href="https://chat.whatsapp.com/FqpBvYS4oaK32cXDxc8JIS"
+                 target="_blank"
+                 rel="noreferrer">
+                <span aria-hidden="true">◉</span> Join the WhatsApp community <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ====================================================
+             9. APPLY SECTION (final call to action)
+             ==================================================== -->
+        <section class="section apply-section" id="apply">
+          <div class="container apply-layout">
+
+            <!-- LEFT: heading -->
+            <div>
+              <div class="section-kicker">05 / Ready when you are</div>
+              <h2>
+                Start where<br />
+                <span>you are.</span>
+              </h2>
+            </div>
+
+            <!-- RIGHT: text, big link, email -->
+            <div class="apply-action">
+              <p>
+                Take the first step toward practical tech experience. The official application form is waiting.
+              </p>
+
+              <a class="large-apply-link"
+                 href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+                 target="_blank"
+                 rel="noreferrer">
+                Open the application form <span aria-hidden="true">↗</span>
+              </a>
+
+              <!-- mailto: opens the visitor's email app -->
+              <a class="email-link" href="mailto:techbridgebaslink@gmail.com">
+                <span aria-hidden="true">✉</span> techbridgebaslink@gmail.com
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ====================================================
+             10. CONTACT SECTION (email + social links)
+             The "Contact" link in the navbar scrolls here.
+             ==================================================== -->
+        <section class="section contact-section" id="contact">
+          <div class="container contact-layout">
+
+            <!-- LEFT: heading and short text -->
+            <div>
+              <div class="section-kicker">06 / Contact</div>
+              <h2>
+                Get in<br />
+                <span>touch.</span>
+              </h2>
+              <p class="contact-intro">
+                Questions about the internship or the programs? Reach out to TechBridge by email or follow us on social media.
+              </p>
+            </div>
+
+            <!-- RIGHT: list of contact links -->
+            <ul class="contact-list">
+              <li>
+                <a class="contact-item" href="mailto:techbridgebaslink@gmail.com">
+                  <span class="contact-label">Email</span>
+                  <span class="contact-value">techbridgebaslink@gmail.com</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="contact-item"
+                   href="https://www.linkedin.com/company/techbridge-services/"
+                   target="_blank"
+                   rel="noreferrer">
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">TechBridge Services</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="contact-item"
+                   href="https://www.facebook.com/p/Baselink-Services-100066771475783/"
+                   target="_blank"
+                   rel="noreferrer">
+                  <span class="contact-label">Facebook</span>
+                  <span class="contact-value">Baselink Services</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ======================================================
+           10. FOOTER
+           ====================================================== -->
+      <footer class="site-footer">
+
+        <!-- Top part: logo on the left, link columns on the right -->
+        <div class="container footer-main">
+
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="TechBridge home">
+              <img class="brand-logo" src="./images/techbridge-logo.png" alt="TechBridge" />
+            </a>
+            <p>Bridging Learning to Real-World Experience</p>
+          </div>
+
+          <div class="footer-links">
+
+            <!-- Column 1 -->
+            <div>
+              <span class="footer-label">Explore</span>
+              <a href="#about">About</a>
+              <a href="#programs">Programs</a>
+              <a href="#internship">Internship</a>
+              <a href="#contact">Contact</a>
+            </div>
+
+            <!-- Column 2 -->
+            <div>
+              <span class="footer-label">Connect</span>
+              <a href="https://chat.whatsapp.com/FqpBvYS4oaK32cXDxc8JIS"
+                 target="_blank"
+                 rel="noreferrer">
+                WhatsApp community
+              </a>
+              <a href="mailto:techbridgebaslink@gmail.com">Email TechBridge</a>
+              <a href="https://www.linkedin.com/company/techbridge-services/"
+                 target="_blank"
+                 rel="noreferrer">
+                LinkedIn
+              </a>
+              <a href="https://www.facebook.com/p/Baselink-Services-100066771475783/"
+                 target="_blank"
+                 rel="noreferrer">
+                Facebook
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom strip: copyright text -->
+        <div class="container footer-bottom">
+          <span>© 2026 TechBridge by Baselink Services Limited</span>
+          <span>Practical learning for the road ahead.</span>
+        </div>
+
+      </footer>
+
+    </div> <!-- end .site-shell -->
+
+    <script>
+      // Dark / light switch: changes data-theme on <html> and remembers the choice
+      (function () {
+        var root = document.documentElement;
+        var switchBtn = document.getElementById('theme-switch');
+        var meta = document.querySelector('meta[name="theme-color"]');
+
+        function apply(theme) {
+          root.setAttribute('data-theme', theme);
+          switchBtn.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#e3e7df' : '#07100e');
+        }
+
+        apply(root.getAttribute('data-theme') || 'dark');
+
+        switchBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          apply(next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>
