@@ -90,7 +90,7 @@
   --timeline-line: #b2bdae;
   --dot-border: #8a988d;
 }
-j
+
 * {
   box-sizing: border-box;          /* padding/border count inside width */
 }
@@ -392,6 +392,7 @@ h2 span {
     linear-gradient(rgba(var(--green-rgb), .08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(var(--green-rgb), .08) 1px, transparent 1px);
   background-size: 34px 34px;
+  -webkit-mask-image: linear-gradient(135deg, #000 20%, transparent 80%);
   mask-image: linear-gradient(135deg, #000 20%, transparent 80%);
 }
 
@@ -497,6 +498,7 @@ h2 span {
   padding: 13px 15px;
   border: 1px solid var(--line);
   background: var(--float-bg);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
 }
@@ -1590,11 +1592,11 @@ h2 span {
 
 
 /* ==========================================================
-   COMPACT NAVBAR (screens 1020px wide or less)
+   COMPACT NAVBAR (screens 1120px wide or less)
    Tablets and phones use the hamburger menu, because the
    desktop links no longer fit in one row.
    ========================================================== */
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   /* Hamburger button (three lines) */
   .menu-toggle {
     position: relative;
@@ -1665,5 +1667,337 @@ h2 span {
 @media (max-width: 640px) {
   .nav-links {
     top: 72px;                     /* the phone navbar is shorter */
+  }
+}
+
+
+/* ==========================================================
+   PROGRAMS PAGE
+   ========================================================== */
+
+/* Page we are currently on, in the navbar */
+.nav-links a[aria-current="page"] {
+  color: var(--green);
+}
+
+/* Shorter hero for inner pages */
+.hero-compact {
+  min-height: auto;
+  padding-top: 70px;
+  padding-bottom: 90px;
+  align-items: start;
+}
+
+/* ----- "Which one fits you?" picker ----- */
+.path-picker {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.path-picker-label {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.path-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px;
+  padding: 26px;
+  border: 1px solid rgba(var(--paper-rgb), .14);
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.path-card.green {
+  background: linear-gradient(145deg, var(--card-green-1), var(--card-green-2));
+}
+
+.path-card.blue {
+  background: linear-gradient(145deg, var(--card-blue-1), var(--card-blue-2));
+}
+
+.path-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--paper-rgb), .35);
+}
+
+.path-card-label {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.path-card.blue .path-card-label,
+.path-card.blue .path-card-arrow {
+  color: var(--blue);
+}
+
+.path-card h3 {
+  margin-top: 12px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  letter-spacing: -.045em;
+}
+
+.path-card p {
+  max-width: 340px;
+  margin-top: 10px;
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.path-card-arrow {
+  color: var(--green);
+  font-size: 22px;
+}
+
+/* ----- One section per program ----- */
+.program-detail {
+  --tone: var(--green);            /* accent used inside this section */
+  --tone-rgb: var(--green-rgb);
+}
+
+.program-detail.blue {
+  --tone: var(--blue);
+  --tone-rgb: var(--blue-rgb);
+}
+
+.program-detail.alt {
+  background: var(--bg-alt);
+  border-top: 1px solid rgba(var(--paper-rgb), .06);
+  border-bottom: 1px solid rgba(var(--paper-rgb), .06);
+}
+
+.program-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 100px;
+}
+
+.program-detail .section-kicker,
+.program-detail h2 span {
+  color: var(--tone);
+}
+
+.program-tagline {
+  margin-top: 26px;
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.detail-text {
+  max-width: 450px;
+  margin-top: 20px;
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.program-detail-copy .button {
+  margin-top: 34px;
+}
+
+.skill-heading {
+  margin: 12px 0 18px;
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.skill-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: skill;
+}
+
+.skill-list li {
+  counter-increment: skill;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid rgba(var(--paper-rgb), .14);
+  background: var(--card-bg);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.skill-list li::before {
+  content: '0' counter(skill);     /* 01, 02, 03... */
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.skill-list li:hover {
+  transform: translateX(6px);
+  border-color: rgba(var(--tone-rgb), .6);
+}
+
+/* ----- Comparison table ----- */
+.compare-section {
+  padding-bottom: 100px;
+}
+
+.compare {
+  width: 100%;
+  margin-top: 50px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.compare th,
+.compare td {
+  padding: 22px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid rgba(var(--paper-rgb), .2);
+  line-height: 1.7;
+}
+
+.compare thead th,
+.compare thead td {
+  padding-top: 0;
+  padding-bottom: 20px;
+  border-top: 0;
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+
+.compare .col-green {
+  color: var(--green);
+}
+
+.compare .col-blue {
+  color: var(--blue);
+}
+
+.compare tbody th {
+  width: 150px;
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.compare td {
+  color: var(--paper-muted);
+}
+
+.compare td a {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.compare td a:hover {
+  color: var(--green);
+}
+
+.back-link {
+  margin-top: 26px;
+}
+
+@media (max-width: 900px) {
+  .hero-compact {
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+
+  .program-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+
+@media (max-width: 640px) {
+  .path-card {
+    padding: 22px;
+  }
+
+  .skill-list li {
+    padding: 17px 18px;
+    font-size: 14px;
+  }
+
+  .compare-section {
+    padding-bottom: 60px;
+  }
+
+  /* Table turns into stacked blocks on phones */
+  .compare,
+  .compare tbody,
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: 100%;
+  }
+
+  .compare thead {
+    display: none;
+  }
+
+  .compare {
+    margin-top: 35px;
+  }
+
+  .compare tr {
+    padding: 18px 0;
+    border-top: 1px solid rgba(var(--paper-rgb), .2);
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+
+  .compare tbody th {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .compare td {
+    padding: 8px 0;
+  }
+
+  /* Label each answer with its program name */
+  .compare td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .compare .td-green::before {
+    color: var(--green);
+  }
+
+  .compare .td-blue::before {
+    color: var(--blue);
   }
 }

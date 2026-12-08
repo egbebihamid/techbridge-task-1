@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100e" />
+    <meta name="description" content="Explore the TechBridge Data Analytics and Web Development programs: practical learning, the skills you can develop, and how to apply." />
+    <title>Programs | TechBridge</title>
+    <link rel="icon" type="image/png" href="./images/favicon.png" />
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      })();
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+
+      <!-- TOP ANNOUNCEMENT BAR -->
+      <div class="topline">
+        <span class="topline-dot"></span>
+        Applications for the practical internship are open
+        <a href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+          Apply now <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- ======================================================
+           NAVIGATION (same as the homepage, with links back to it)
+           ====================================================== -->
+      <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+
+          <a class="brand" href="index.html" aria-label="TechBridge home">
+            <img class="brand-logo" src="./images/techbridge-logo.png" alt="TechBridge" />
+          </a>
+
+          <input class="menu-checkbox" type="checkbox" id="menu-toggle" />
+          <label class="menu-toggle" for="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="sr-only">Open menu</span>
+          </label>
+
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <!-- aria-current marks the page we are on (styled green) -->
+            <a href="programs.html" aria-current="page">Programs</a>
+            <a href="index.html#internship">Internship</a>
+            <a href="index.html#community">Community</a>
+            <a href="index.html#contact">Contact</a>
+            <a class="nav-cta" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+              Apply for internship <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Dark / light mode switch -->
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Light mode">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </button>
+
+        </nav>
+      </header>
+
+
+      <main id="top">
+
+        <!-- ====================================================
+             1. PROGRAMS OVERVIEW (intro + "which one fits you?")
+             ==================================================== -->
+        <section class="hero hero-compact container">
+
+          <!-- LEFT: intro text -->
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> TechBridge / Programs</div>
+
+            <h1>
+              Practical programs<br />
+              <em>for real-world experience.</em>
+            </h1>
+
+            <p class="hero-text">
+              TechBridge programs are practical learning programs. Choose the one that matches your interest, see the skills you can develop, then take the next step by applying for the TechBridge internship.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+                Apply for TechBridge Internship <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="#compare">
+                Compare programs <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="hero-note">
+              <span aria-hidden="true">✓</span> Two programs. Both practical.
+            </div>
+          </div>
+
+          <!-- RIGHT: quick picker (each card jumps to its program) -->
+          <div class="path-picker">
+            <div class="path-picker-label">Which one fits you?</div>
+
+            <a class="path-card green" href="#data-analytics">
+              <div>
+                <span class="path-card-label">01 / Data Analytics</span>
+                <h3>Working with data</h3>
+                <p>Working with data and extracting insights.</p>
+              </div>
+              <span class="path-card-arrow" aria-hidden="true">↓</span>
+            </a>
+
+            <a class="path-card blue" href="#web-development">
+              <div>
+                <span class="path-card-label">02 / Web Development</span>
+                <h3>Building for the web</h3>
+                <p>Designing and building websites and web applications.</p>
+              </div>
+              <span class="path-card-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+        </section>
+
+
+        <!-- ====================================================
+             2. PROGRAM: DATA ANALYTICS
+             ==================================================== -->
+        <section class="section program-detail green" id="data-analytics">
+          <div class="container program-detail-layout">
+
+            <div class="program-detail-copy">
+              <div class="section-kicker">01 / Data Analytics</div>
+              <h2>
+                Turn data<br />
+                <span>into insight.</span>
+              </h2>
+              <p class="program-tagline">Working with data and extracting insights</p>
+              <p class="detail-text">
+                The Data Analytics program introduces learners to practical data analysis. You work with data and build the skills to extract insights from it.
+              </p>
+              <p class="detail-text">
+                Alongside the technical skills, the program includes business-focused analysis.
+              </p>
+              <a class="button button-primary" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+                Apply for TechBridge Internship <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div>
+              <div class="skill-heading">Skills you can develop</div>
+              <ul class="skill-list">
+                <li>Spreadsheet analysis</li>
+                <li>Data cleaning</li>
+                <li>SQL</li>
+                <li>Data visualization</li>
+                <li>Business-focused analysis</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ====================================================
+             3. PROGRAM: WEB DEVELOPMENT
+             ==================================================== -->
+        <section class="section program-detail blue alt" id="web-development">
+          <div class="container program-detail-layout">
+
+            <div class="program-detail-copy">
+              <div class="section-kicker">02 / Web Development</div>
+              <h2>
+                Design and build<br />
+                <span>for the web.</span>
+              </h2>
+              <p class="program-tagline">Designing and building websites and web applications</p>
+              <p class="detail-text">
+                The Web Development program introduces learners to practical website development, from the core building blocks of the web to building web projects.
+              </p>
+              <p class="detail-text">
+                You also get to know Git and GitHub, the tools developers use to manage and share their code.
+              </p>
+              <a class="button button-primary" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+                Apply for TechBridge Internship <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div>
+              <div class="skill-heading">Skills you can develop</div>
+              <ul class="skill-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Git/GitHub</li>
+                <li>Building web projects</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ====================================================
+             4. COMPARISON (the two programs side by side)
+             ==================================================== -->
+        <section class="section container compare-section" id="compare">
+          <div class="section-kicker">03 / At a glance</div>
+          <h2>
+            Compare the<br />
+            <span>two programs.</span>
+          </h2>
+
+          <table class="compare">
+            <thead>
+              <tr>
+                <td></td>
+                <th class="col-green" scope="col">Data Analytics</th>
+                <th class="col-blue" scope="col">Web Development</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Focus</th>
+                <td class="td-green" data-label="Data Analytics">Working with data and extracting insights</td>
+                <td class="td-blue" data-label="Web Development">Designing and building websites and web applications</td>
+              </tr>
+              <tr>
+                <th scope="row">Key skills</th>
+                <td class="td-green" data-label="Data Analytics">Spreadsheet analysis, data cleaning, SQL, data visualization, business-focused analysis</td>
+                <td class="td-blue" data-label="Web Development">HTML, CSS, JavaScript, Git/GitHub, building web projects</td>
+              </tr>
+              <tr>
+                <th scope="row">Style</th>
+                <td class="td-green" data-label="Data Analytics">Practical learning</td>
+                <td class="td-blue" data-label="Web Development">Practical learning</td>
+              </tr>
+              <tr>
+                <th scope="row">Next step</th>
+                <td class="td-green" data-label="Data Analytics"><a href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">Apply for the internship ↗</a></td>
+                <td class="td-blue" data-label="Web Development"><a href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">Apply for the internship ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+
+        <!-- ====================================================
+             5. CALL TO ACTION
+             ==================================================== -->
+        <section class="section apply-section" id="apply">
+          <div class="container apply-layout">
+
+            <div>
+              <div class="section-kicker">Next step</div>
+              <h2>
+                Found your path?<br />
+                <span>Apply now.</span>
+              </h2>
+            </div>
+
+            <div class="apply-action">
+              <p>
+                Apply for the TechBridge internship through the official application form.
+              </p>
+
+              <a class="large-apply-link" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+                TechBridge Internship Application Form <span aria-hidden="true">↗</span>
+              </a>
+
+              <a class="text-link back-link" href="index.html">
+                <span aria-hidden="true">←</span> Back to homepage
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+
+      <!-- ======================================================
+           FOOTER (same as the homepage, links point to index.html)
+           ====================================================== -->
+      <footer class="site-footer">
+
+        <div class="container footer-main">
+
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="TechBridge home">
+              <img class="brand-logo" src="./images/techbridge-logo.png" alt="TechBridge" />
+            </a>
+            <p>Bridging Learning to Real-World Experience</p>
+          </div>
+
+          <div class="footer-links">
+
+            <div>
+              <span class="footer-label">Explore</span>
+              <a href="index.html">Home</a>
+              <a href="index.html#about">About</a>
+              <a href="programs.html">Programs</a>
+              <a href="index.html#internship">Internship</a>
+              <a href="index.html#contact">Contact</a>
+            </div>
+
+            <div>
+              <span class="footer-label">Connect</span>
+              <a href="https://chat.whatsapp.com/FqpBvYS4oaK32cXDxc8JIS" target="_blank" rel="noreferrer">
+                WhatsApp community
+              </a>
+              <a href="mailto:techbridgebaslink@gmail.com">Email TechBridge</a>
+              <a href="https://www.linkedin.com/company/techbridge-services/" target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              <a href="https://www.facebook.com/p/Baselink-Services-100066771475783/" target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <span>© 2026 TechBridge by Baselink Services Limited</span>
+          <span>Practical learning for the road ahead.</span>
+        </div>
+
+      </footer>
+
+    </div> <!-- end .site-shell -->
+
+    <script>
+      // Dark / light switch: changes data-theme on <html> and remembers the choice
+      (function () {
+        var root = document.documentElement;
+        var switchBtn = document.getElementById('theme-switch');
+        var meta = document.querySelector('meta[name="theme-color"]');
+
+        function apply(theme) {
+          root.setAttribute('data-theme', theme);
+          switchBtn.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#e3e7df' : '#07100e');
+        }
+
+        apply(root.getAttribute('data-theme') || 'dark');
+
+        switchBtn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          apply(next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

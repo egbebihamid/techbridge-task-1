@@ -1,11 +1,21 @@
 <!doctype html>
 <html lang="en">
+
+  <!-- ==========================================================
+       HEAD: information about the page (not shown on the page itself)
+       ========================================================== -->
   <head>
     <meta charset="UTF-8" />
+    <!-- Makes the page scale properly on phones -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Colors the browser bar on mobile -->
     <meta name="theme-color" content="#07100e" />
+    <!-- Text shown in Google search results -->
     <meta name="description" content="TechBridge helps aspiring technologists build practical skills through focused learning and real project experience." />
+    <!-- Text shown on the browser tab -->
     <title>TechBridge | Bridging Learning to Real-World Experience</title>
+    <!-- Connects this page to the CSS file -->
+    <!-- Runs before the page paints, so there is no flash of the wrong theme -->
     <script>
       (function () {
         var saved = null;
@@ -16,8 +26,17 @@
     <link rel="icon" type="image/png" href="./images/favicon.png" />
     <link rel="stylesheet" href="./style.css" />
   </head>
+
+
+  <!-- ==========================================================
+       BODY: everything visible on the page
+       ========================================================== -->
   <body>
+
+    <!-- Wrapper around the whole site (CSS class: .site-shell) -->
     <div class="site-shell">
+
+
       <!-- ======================================================
            1. TOP ANNOUNCEMENT BAR (green strip at the very top)
            ====================================================== -->
@@ -30,6 +49,7 @@
           Apply now <span aria-hidden="true">↗</span>
         </a>
       </div>
+
 
       <!-- ======================================================
            2. HEADER / NAVIGATION BAR
@@ -58,7 +78,7 @@
                the section that has the matching id further down. -->
           <div class="nav-links">
             <a href="#about">About</a>
-            <a href="#programs">Programs</a>
+            <a href="programs.html">Programs</a>
             <a href="#internship">Internship</a>
             <a href="#community">Community</a>
             <a href="#contact">Contact</a>
@@ -78,10 +98,13 @@
         </nav>
       </header>
 
+
       <!-- ======================================================
            MAIN CONTENT
            ====================================================== -->
       <main id="top">
+
+
         <!-- ====================================================
              3. HERO SECTION (big intro area)
              Left: text and buttons. Right: decorative graphic.
@@ -153,6 +176,7 @@
 
         </section>
 
+
         <!-- ====================================================
              4. SIGNAL STRIP (thin text bar under the hero)
              ==================================================== -->
@@ -163,6 +187,7 @@
             <p class="signal-muted">A practical path into tech</p>
           </div>
         </section>
+
 
         <!-- ====================================================
              5. ABOUT SECTION (the "About" nav link scrolls here)
@@ -195,6 +220,7 @@
           </div>
 
         </section>
+
 
         <!-- ====================================================
              6. PROGRAMS SECTION (two cards)
@@ -275,8 +301,14 @@
               </article>
 
             </div>
+
+            <!-- Link to the dedicated Programs page -->
+            <a class="arrow-link" href="programs.html">
+              Explore full program details <span aria-hidden="true">→</span>
+            </a>
           </div>
         </section>
+
 
         <!-- ====================================================
              7. INTERNSHIP SECTION
@@ -405,6 +437,7 @@
           </div>
         </section>
 
+
         <!-- ====================================================
              9. APPLY SECTION (final call to action)
              ==================================================== -->
@@ -497,6 +530,7 @@
 
       </main>
 
+
       <!-- ======================================================
            10. FOOTER
            ====================================================== -->
@@ -518,7 +552,7 @@
             <div>
               <span class="footer-label">Explore</span>
               <a href="#about">About</a>
-              <a href="#programs">Programs</a>
+              <a href="programs.html">Programs</a>
               <a href="#internship">Internship</a>
               <a href="#contact">Contact</a>
             </div>
