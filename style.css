@@ -2001,3 +2001,517 @@ h2 span {
     color: var(--blue);
   }
 }
+
+
+/* ==========================================================
+   INTERNSHIP TASKS PAGE
+   ========================================================== */
+
+/* Same button row as the hero, used inside the homepage internship section */
+.internship-copy .hero-actions .button {
+  margin-top: 0;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  margin-top: 26px;
+}
+
+/* ----- Difficulty colors: green (easier) -> blue (harder) ----- */
+.lvl-1 { --tone: var(--green); }
+.lvl-2 { --tone: color-mix(in srgb, var(--green) 66%, var(--blue)); }
+.lvl-3 { --tone: color-mix(in srgb, var(--green) 33%, var(--blue)); }
+.lvl-4 { --tone: var(--blue); }
+
+/* Difficulty meter: four bars, filled according to the level */
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.meter i {
+  width: 5px;
+  border-radius: 1px;
+  background: rgba(var(--paper-rgb), .2);
+}
+
+.meter i:nth-child(1) { height: 5px; }
+.meter i:nth-child(2) { height: 8px; }
+.meter i:nth-child(3) { height: 12px; }
+.meter i:nth-child(4) { height: 16px; }
+
+.lvl-1 .meter i:nth-child(-n+1),
+.lvl-2 .meter i:nth-child(-n+2),
+.lvl-3 .meter i:nth-child(-n+3),
+.lvl-4 .meter i:nth-child(-n+4) {
+  background: var(--tone);
+}
+
+/* ----- "At a glance" panel in the hero ----- */
+.glance {
+  padding: 6px 30px;
+  border: 1px solid rgba(var(--paper-rgb), .17);
+  background: var(--card-bg);
+  box-shadow: 20px 20px 0 rgba(var(--green-rgb), .08);
+}
+
+.glance-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.glance-row:first-child {
+  border-top: 0;
+}
+
+.glance-num {
+  color: var(--green);
+  font-size: clamp(44px, 4.4vw, 60px);
+  font-weight: 700;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+
+.glance-label {
+  color: var(--paper-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ----- Journey section ----- */
+.journey-section {
+  padding-bottom: 110px;
+}
+
+.journey-section .section-heading-row {
+  margin-bottom: 70px;
+}
+
+.track {
+  position: relative;
+  height: 86px;
+  margin: 0 20px;
+}
+
+.track-line {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  opacity: .55;
+}
+
+.track-stop {
+  position: absolute;
+  top: 0;
+  left: var(--pos);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.track-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+.track-stop:hover .track-dot {
+  transform: scale(1.18);
+  background: var(--tone);
+  color: var(--ink);
+}
+
+.track-day {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.track-end {
+  position: absolute;
+  top: 4px;
+  right: -20px;
+  transform: translateX(100%);
+  color: var(--muted-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.levels-title {
+  margin-top: 30px;
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.level {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 1px solid rgba(var(--paper-rgb), .14);
+  border-top: 3px solid var(--tone);
+  background: var(--card-bg);
+}
+
+.level strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.level small {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* ----- The 8 tasks: vertical roadmap ----- */
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 90px 44px 1fr;
+  grid-template-areas: "day rail card";
+  margin-bottom: 22px;
+}
+
+.task:last-child {
+  margin-bottom: 0;
+}
+
+.task-day {
+  grid-area: day;
+  padding-top: 20px;
+  text-align: right;
+  line-height: 1;
+}
+
+.task-day span {
+  display: block;
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.task-day strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--tone);
+  font-size: 38px;
+  letter-spacing: -.06em;
+}
+
+/* The vertical line + dot between the day and the card */
+.task-rail {
+  grid-area: rail;
+  position: relative;
+}
+
+.task-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -22px;
+  left: 50%;
+  width: 1px;
+  background: var(--timeline-line);
+}
+
+.task:last-child .task-rail::before {
+  bottom: auto;
+  height: 32px;
+}
+
+.task-rail::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+.task-card {
+  grid-area: card;
+  padding: 26px 28px;
+  border: 1px solid rgba(var(--paper-rgb), .14);
+  background: var(--card-bg);
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--paper-rgb), .35);
+}
+
+.task:target .task-card {
+  border-color: var(--tone);          /* highlights the task you jumped to */
+}
+
+.task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.task-num {
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted-3);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.task-card h3 {
+  margin-top: 16px;
+  font-size: clamp(22px, 2.3vw, 28px);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.task-card > p {
+  max-width: 560px;
+  margin-top: 12px;
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Expandable details (no JavaScript needed) */
+.task-card details {
+  margin-top: 22px;
+  border-top: 1px solid rgba(var(--paper-rgb), .13);
+}
+
+.task-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.task-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.task-card summary::after {
+  content: '+';
+  font-size: 18px;
+}
+
+.task-card details[open] summary::after {
+  content: '\2013';                  /* minus sign */
+}
+
+.task-card summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.task-card dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px 20px;
+  margin: 20px 0 0;
+}
+
+.task-card dt {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding-top: 3px;
+}
+
+.task-card dd {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .levels {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .journey-section {
+    padding-bottom: 82px;
+  }
+}
+
+@media (max-width: 640px) {
+  .glance {
+    padding: 4px 22px;
+    box-shadow: 10px 10px 0 rgba(var(--green-rgb), .08);
+  }
+
+  .glance-row {
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .journey-section .section-heading-row {
+    margin-bottom: 45px;
+  }
+
+  /* Phones: short labels ("1" instead of "Day 1"), tighter track */
+  .track {
+    margin: 0 14px;
+    height: 78px;
+  }
+
+  .d-long {
+    display: none;
+  }
+
+  .track-dot {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .track-line {
+    top: 11px;
+  }
+
+  .track-end {
+    display: none;
+  }
+
+  .levels {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Roadmap: line on the left, day above each card */
+  .task {
+    grid-template-columns: 28px 1fr;
+    grid-template-areas:
+      "rail day"
+      "rail card";
+    margin-bottom: 26px;
+  }
+
+  .task-day {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 2px 0 12px;
+    text-align: left;
+  }
+
+  .task-day span {
+    order: 2;
+  }
+
+  .task-day strong {
+    margin-top: 0;
+    font-size: 30px;
+  }
+
+  .task-rail::before {
+    bottom: -26px;
+  }
+
+  .task-rail::after {
+    top: 8px;
+    left: 8px;
+    transform: none;
+  }
+
+  .task-rail::before {
+    left: 14px;
+  }
+
+  .task-card {
+    padding: 22px 20px;
+  }
+
+  .task-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .level-chip {
+    text-align: left;
+  }
+
+  .task-card dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .task-card dd {
+    margin-bottom: 12px;
+  }
+}

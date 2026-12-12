@@ -1,0 +1,54 @@
+# TechBridge Website (Tasks 1, 2 and 3)
+
+Website for **TechBridge by Baselink Services Limited**, built for the TechBridge Web Development Internship with HTML5 and CSS3.
+
+- **Task 1:** the homepage (`index.html`)
+- **Task 2:** a dedicated Programs page (`programs.html`) that builds on the same design
+- **Task 3:** an Internship Tasks page (`tasks.html`) presenting the 8-task, 30-day internship
+
+**Tagline:** Bridging Learning to Real-World Experience
+
+## What's on the homepage
+- Hero with the TechBridge logo and tagline
+- About TechBridge
+- Programs: Data Analytics and Web Development
+- 30-day practical internship
+- Community: TechBridge WhatsApp community
+- Application: official TechBridge internship application form
+- Contact: techbridgebaslink@gmail.com, LinkedIn and Facebook
+- Footer
+
+## What's on the Programs page
+- Programs overview and a "Which one fits you?" picker
+- Data Analytics and Web Development, each with its skills
+- Side-by-side comparison of the two programs
+- Call to action linking to the official application form, and a link back to the homepage
+
+## What's on the Internship Tasks page
+- Introduction to the structured 30-day practical internship
+- A 30-day timeline showing the day each of the 8 tasks is introduced
+- A difficulty scale from Beginner to Intermediate → Advanced Beginner
+- A roadmap of all 8 tasks with number, title, day and description
+- Expandable details for each task (no JavaScript needed)
+
+## Features
+- Responsive layout for desktop, tablet and mobile
+- Dark / light mode switch in the navbar (choice is remembered)
+- Hamburger menu on tablet and mobile
+- Smooth scrolling and hover effects, no frameworks
+
+## Project structure
+```
+techbridge-task-1/
+├── index.html
+├── programs.html
+├── tasks.html
+├── style.css
+├── README.md
+└── images/
+    ├── techbridge-logo.png
+    └── favicon.png
+```
+
+## Run locally
+Open `index.html` in a browser. No build step is needed.
