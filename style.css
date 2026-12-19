@@ -392,7 +392,6 @@ h2 span {
     linear-gradient(rgba(var(--green-rgb), .08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(var(--green-rgb), .08) 1px, transparent 1px);
   background-size: 34px 34px;
-  -webkit-mask-image: linear-gradient(135deg, #000 20%, transparent 80%);
   mask-image: linear-gradient(135deg, #000 20%, transparent 80%);
 }
 
@@ -498,7 +497,6 @@ h2 span {
   padding: 13px 15px;
   border: 1px solid var(--line);
   background: var(--float-bg);
-  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
 }
@@ -2021,9 +2019,8 @@ h2 span {
 
 /* ----- Difficulty colors: green (easier) -> blue (harder) ----- */
 .lvl-1 { --tone: var(--green); }
-.lvl-2 { --tone: color-mix(in srgb, var(--green) 66%, var(--blue)); }
-.lvl-3 { --tone: color-mix(in srgb, var(--green) 33%, var(--blue)); }
-.lvl-4 { --tone: var(--blue); }
+.lvl-2 { --tone: color-mix(in srgb, var(--green) 50%, var(--blue)); }
+.lvl-3 { --tone: var(--blue); }
 
 /* Difficulty meter: four bars, filled according to the level */
 .meter {
@@ -2039,15 +2036,13 @@ h2 span {
   background: rgba(var(--paper-rgb), .2);
 }
 
-.meter i:nth-child(1) { height: 5px; }
-.meter i:nth-child(2) { height: 8px; }
-.meter i:nth-child(3) { height: 12px; }
-.meter i:nth-child(4) { height: 16px; }
+.meter i:nth-child(1) { height: 6px; }
+.meter i:nth-child(2) { height: 11px; }
+.meter i:nth-child(3) { height: 16px; }
 
 .lvl-1 .meter i:nth-child(-n+1),
 .lvl-2 .meter i:nth-child(-n+2),
-.lvl-3 .meter i:nth-child(-n+3),
-.lvl-4 .meter i:nth-child(-n+4) {
+.lvl-3 .meter i:nth-child(-n+3) {
   background: var(--tone);
 }
 
@@ -2175,7 +2170,7 @@ h2 span {
 
 .levels {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin-top: 20px;
 }
@@ -2399,7 +2394,8 @@ h2 span {
 
 @media (max-width: 900px) {
   .levels {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
   }
 
   .journey-section {
@@ -2513,5 +2509,248 @@ h2 span {
 
   .task-card dd {
     margin-bottom: 12px;
+  }
+}
+
+
+/* ==========================================================
+   INTERACTIVE ROADMAP (Task 4)
+   ========================================================== */
+.roadmap-section {
+  --view-tone: var(--blue);
+  --view-rgb: var(--blue-rgb);
+  padding-bottom: 110px;
+}
+
+/* The selected track decides the highlight color */
+.roadmap-section[data-track="data-analytics"] {
+  --view-tone: var(--green);
+  --view-rgb: var(--green-rgb);
+}
+
+.noscript-note {
+  margin: 0 0 30px;
+  padding: 16px 20px;
+  border: 1px solid var(--blue);
+  color: var(--paper);
+  font-size: 14px;
+}
+
+.picker-label,
+.panel-label {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ----- Track buttons ----- */
+.track-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 760px;
+  margin-top: 16px;
+}
+
+.track-tab {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 24px 26px 26px;
+  border: 1px solid rgba(var(--paper-rgb), .2);
+  background: transparent;
+  color: var(--paper);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.track-tab[data-track="data-analytics"] {
+  --tone: var(--green);
+  --tone-rgb: var(--green-rgb);
+}
+
+.track-tab[data-track="web-development"] {
+  --tone: var(--blue);
+  --tone-rgb: var(--blue-rgb);
+}
+
+.track-tab:hover {
+  transform: translateY(-3px);
+  border-color: var(--tone);
+}
+
+.track-tab:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 4px;
+}
+
+.track-tab[aria-selected="true"] {
+  border-color: var(--tone);
+  background: rgba(var(--tone-rgb), .1);
+  box-shadow: inset 0 3px 0 var(--tone);
+}
+
+.tab-num {
+  color: var(--tone);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.tab-name {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.tab-desc {
+  color: var(--paper-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* "Viewing" tag that appears on the selected button */
+.tab-state {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  color: var(--ink);
+  background: var(--tone);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.track-tab[aria-selected="true"] .tab-state {
+  opacity: 1;
+}
+
+/* ----- "Currently Viewing" banner ----- */
+.viewing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  max-width: 760px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--view-tone);
+  background: rgba(var(--view-rgb), .06);
+}
+
+.viewing-label {
+  color: var(--muted-1);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.viewing-name {
+  color: var(--view-tone);
+  font-size: clamp(20px, 2.4vw, 28px);
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.viewing-summary {
+  color: var(--paper-muted);
+  font-size: 13px;
+}
+
+/* ----- Panel that script.js fills in ----- */
+.roadmap-panel {
+  margin-top: 70px;
+}
+
+.roadmap-panel .track {
+  margin-top: 56px;
+}
+
+.roadmap-panel .levels-title {
+  margin-top: 30px;
+}
+
+.roadmap-panel .tasks-label {
+  margin: 70px 0 34px;
+}
+
+/* Cards slide in, one after another, when the track changes */
+.roadmap-panel.is-animating .task,
+.roadmap-panel.is-animating .level,
+.roadmap-panel.is-animating .track-stop {
+  animation: rise .5s ease both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Day markers use translateX for centering, so they get their own animation */
+.roadmap-panel.is-animating .track-stop {
+  animation: fade-in .5s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Program page: button + link side by side */
+.program-detail-copy .hero-actions {
+  margin-top: 34px;
+}
+
+.program-detail-copy .hero-actions .button {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .roadmap-section {
+    padding-bottom: 82px;
+  }
+
+  .track-tabs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .track-tab {
+    padding: 20px 20px 22px;
+  }
+
+  .viewing {
+    padding: 16px 18px;
+  }
+
+  .roadmap-panel {
+    margin-top: 50px;
+  }
+
+  .roadmap-panel .track {
+    margin-top: 44px;
+  }
+
+  .roadmap-panel .tasks-label {
+    margin: 50px 0 26px;
   }
 }

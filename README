@@ -1,10 +1,11 @@
-# TechBridge Website (Tasks 1, 2 and 3)
+# TechBridge Website (Tasks 1 to 4)
 
 Website for **TechBridge by Baselink Services Limited**, built for the TechBridge Web Development Internship with HTML5 and CSS3.
 
 - **Task 1:** the homepage (`index.html`)
 - **Task 2:** a dedicated Programs page (`programs.html`) that builds on the same design
 - **Task 3:** an Internship Tasks page (`tasks.html`) presenting the 8-task, 30-day internship
+- **Task 4:** the same page upgraded into an interactive two-track roadmap (`script.js`): switch between Data Analytics and Web Development without reloading
 
 **Tagline:** Bridging Learning to Real-World Experience
 
@@ -24,12 +25,14 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 - Side-by-side comparison of the two programs
 - Call to action linking to the official application form, and a link back to the homepage
 
-## What's on the Internship Tasks page
-- Introduction to the structured 30-day practical internship
-- A 30-day timeline showing the day each of the 8 tasks is introduced
-- A difficulty scale from Beginner to Intermediate → Advanced Beginner
-- A roadmap of all 8 tasks with number, title, day and description
-- Expandable details for each task (no JavaScript needed)
+## What's on the Internship Roadmap page
+- Introduction to the 30-Day Practical Internship and its two tracks
+- Track buttons: Data Analytics and Web Development
+- A "Currently Viewing" banner showing the selected track
+- A 30-day timeline showing the day each of the 8 tasks starts
+- A difficulty scale (Beginner, Beginner → Intermediate, Intermediate)
+- All 8 tasks for the selected track, with number, title, day, description and difficulty
+- Built with plain HTML, CSS and JavaScript (no frameworks)
 
 ## Features
 - Responsive layout for desktop, tablet and mobile
@@ -43,6 +46,7 @@ techbridge-task-1/
 ├── index.html
 ├── programs.html
 ├── tasks.html
+├── script.js
 ├── style.css
 ├── README.md
 └── images/
