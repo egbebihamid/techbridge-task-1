@@ -1,4 +1,4 @@
-# TechBridge Website (Tasks 1 to 4)
+# TechBridge Website (Tasks 1 to 5)
 
 Website for **TechBridge by Baselink Services Limited**, built for the TechBridge Web Development Internship with HTML5 and CSS3.
 
@@ -6,6 +6,7 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 - **Task 2:** a dedicated Programs page (`programs.html`) that builds on the same design
 - **Task 3:** an Internship Tasks page (`tasks.html`) presenting the 8-task, 30-day internship
 - **Task 4:** the same page upgraded into an interactive two-track roadmap (`script.js`): switch between Data Analytics and Web Development without reloading
+- **Task 5:** a Challenge Hub (`challenges.html`, `challenges.js`) where visitors filter and explore practical challenges
 
 **Tagline:** Bridging Learning to Real-World Experience
 
@@ -34,6 +35,14 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 - All 8 tasks for the selected track, with number, title, day, description and difficulty
 - Built with plain HTML, CSS and JavaScript (no frameworks)
 
+## What's on the Challenge Hub page
+- Introduction explaining what the hub is for
+- 10 challenges: 5 Data Analytics and 5 Web Development, from Beginner to Advanced
+- Filters for track (All / Data Analytics / Web Development) and difficulty (All / Beginner / Intermediate / Advanced)
+- Search by challenge name, a results count, a "No challenges found" message and a Reset filters button
+- Each card shows the name, track, difficulty, description, expected outcome and a View Challenge button
+- View Challenge opens a popup with the objective, skills, tools, what to produce, estimated time and expected result
+
 ## Features
 - Responsive layout for desktop, tablet and mobile
 - Dark / light mode switch in the navbar (choice is remembered)
@@ -47,6 +56,8 @@ techbridge-task-1/
 ├── programs.html
 ├── tasks.html
 ├── script.js
+├── challenges.html
+├── challenges.js
 ├── style.css
 ├── README.md
 └── images/
