@@ -1,4 +1,4 @@
-# TechBridge Website (Tasks 1 to 5)
+# TechBridge Website (Tasks 1 to 6)
 
 Website for **TechBridge by Baselink Services Limited**, built for the TechBridge Web Development Internship with HTML5 and CSS3.
 
@@ -7,6 +7,7 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 - **Task 3:** an Internship Tasks page (`tasks.html`) presenting the 8-task, 30-day internship
 - **Task 4:** the same page upgraded into an interactive two-track roadmap (`script.js`): switch between Data Analytics and Web Development without reloading
 - **Task 5:** a Challenge Hub (`challenges.html`, `challenges.js`) where visitors filter and explore practical challenges
+- **Task 6:** an Intern Dashboard (`dashboard.html`, `js/dashboard.js`) with progress tracking, a task tracker and a Technology Explorer
 
 **Tagline:** Bridging Learning to Real-World Experience
 
@@ -43,6 +44,16 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 - Each card shows the name, track, difficulty, description, expected outcome and a View Challenge button
 - View Challenge opens a popup with the objective, skills, tools, what to produce, estimated time and expected result
 
+## What's on the Intern Dashboard
+- Welcome section with the intern's name, track and internship status
+- Progress section: tasks completed, tasks remaining, percentage and progress bar
+- Task tracker for all 8 tasks, generated from a JavaScript array of objects
+- Mark as Completed updates the counts, percentage and bar instantly (progress is saved in Local Storage)
+- Filters: All / Completed / In Progress / Not Started
+- View Task popup with more information about each task
+- Link to the Challenge Hub
+- Modern Web Technologies: a Technology Explorer for Next.js, Vue.js, Angular and Backend development
+
 ## Features
 - Responsive layout for desktop, tablet and mobile
 - Dark / light mode switch in the navbar (choice is remembered)
@@ -51,18 +62,23 @@ Website for **TechBridge by Baselink Services Limited**, built for the TechBridg
 
 ## Project structure
 ```
-techbridge-task-1/
+techbridge-project/
 ├── index.html
 ├── programs.html
 ├── tasks.html
-├── script.js
 ├── challenges.html
-├── challenges.js
-├── style.css
+├── dashboard.html
 ├── README.md
-└── images/
-    ├── techbridge-logo.png
-    └── favicon.png
+├── css/
+│   └── style.css
+├── js/
+│   ├── script.js        (internship roadmap)
+│   ├── challenges.js    (Challenge Hub)
+│   └── dashboard.js     (Intern Dashboard)
+└── assets/
+    └── images/
+        ├── techbridge-logo.png
+        └── favicon.png
 ```
 
 ## Run locally
