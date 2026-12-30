@@ -1,85 +1,143 @@
-# TechBridge Website (Tasks 1 to 6)
+# TechBridge Task Management (Task 7)
 
-Website for **TechBridge by Baselink Services Limited**, built for the TechBridge Web Development Internship with HTML5 and CSS3.
+A small full-stack project for the TechBridge Web Development Internship.
+The **Intern Dashboard** from Task 6 now gets its tasks from a **REST API** built with **Node.js and Express**, instead of keeping them inside the JavaScript file.
 
-- **Task 1:** the homepage (`index.html`)
-- **Task 2:** a dedicated Programs page (`programs.html`) that builds on the same design
-- **Task 3:** an Internship Tasks page (`tasks.html`) presenting the 8-task, 30-day internship
-- **Task 4:** the same page upgraded into an interactive two-track roadmap (`script.js`): switch between Data Analytics and Web Development without reloading
-- **Task 5:** a Challenge Hub (`challenges.html`, `challenges.js`) where visitors filter and explore practical challenges
-- **Task 6:** an Intern Dashboard (`dashboard.html`, `js/dashboard.js`) with progress tracking, a task tracker and a Technology Explorer
-
-**Tagline:** Bridging Learning to Real-World Experience
-
-## What's on the homepage
-- Hero with the TechBridge logo and tagline
-- About TechBridge
-- Programs: Data Analytics and Web Development
-- 30-day practical internship
-- Community: TechBridge WhatsApp community
-- Application: official TechBridge internship application form
-- Contact: techbridgebaslink@gmail.com, LinkedIn and Facebook
-- Footer
-
-## What's on the Programs page
-- Programs overview and a "Which one fits you?" picker
-- Data Analytics and Web Development, each with its skills
-- Side-by-side comparison of the two programs
-- Call to action linking to the official application form, and a link back to the homepage
-
-## What's on the Internship Roadmap page
-- Introduction to the 30-Day Practical Internship and its two tracks
-- Track buttons: Data Analytics and Web Development
-- A "Currently Viewing" banner showing the selected track
-- A 30-day timeline showing the day each of the 8 tasks starts
-- A difficulty scale (Beginner, Beginner → Intermediate, Intermediate)
-- All 8 tasks for the selected track, with number, title, day, description and difficulty
-- Built with plain HTML, CSS and JavaScript (no frameworks)
-
-## What's on the Challenge Hub page
-- Introduction explaining what the hub is for
-- 10 challenges: 5 Data Analytics and 5 Web Development, from Beginner to Advanced
-- Filters for track (All / Data Analytics / Web Development) and difficulty (All / Beginner / Intermediate / Advanced)
-- Search by challenge name, a results count, a "No challenges found" message and a Reset filters button
-- Each card shows the name, track, difficulty, description, expected outcome and a View Challenge button
-- View Challenge opens a popup with the objective, skills, tools, what to produce, estimated time and expected result
-
-## What's on the Intern Dashboard
-- Welcome section with the intern's name, track and internship status
-- Progress section: tasks completed, tasks remaining, percentage and progress bar
-- Task tracker for all 8 tasks, generated from a JavaScript array of objects
-- Mark as Completed updates the counts, percentage and bar instantly (progress is saved in Local Storage)
-- Filters: All / Completed / In Progress / Not Started
-- View Task popup with more information about each task
-- Link to the Challenge Hub
-- Modern Web Technologies: a Technology Explorer for Next.js, Vue.js, Angular and Backend development
-
-## Features
-- Responsive layout for desktop, tablet and mobile
-- Dark / light mode switch in the navbar (choice is remembered)
-- Hamburger menu on tablet and mobile
-- Smooth scrolling and hover effects, no frameworks
+```
+Dashboard (frontend)  →  fetch()  →  REST API (Express)  →  Task data (tasks.json)
+```
 
 ## Project structure
+
 ```
-techbridge-project/
-├── index.html
-├── programs.html
-├── tasks.html
-├── challenges.html
-├── dashboard.html
-├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   ├── script.js        (internship roadmap)
-│   ├── challenges.js    (Challenge Hub)
-│   └── dashboard.js     (Intern Dashboard)
-└── assets/
-    └── images/
-        ├── techbridge-logo.png
-        └── favicon.png
+techbridge-task-management/
+├── frontend/                 the TechBridge website (Tasks 1 to 6)
+│   ├── index.html
+│   ├── dashboard.html        the Intern Dashboard
+│   ├── programs.html, tasks.html, challenges.html
+│   ├── css/style.css
+│   ├── js/
+│   │   ├── dashboard.js      talks to the API with fetch()
+│   │   ├── script.js, challenges.js
+│   └── assets/images/
+└── backend/
+    ├── server.js             the Express server and the API
+    ├── package.json
+    ├── package-lock.json
+    └── data/
+        └── tasks.json        the 8 internship tasks
 ```
 
-## Run locally
-Open `index.html` in a browser. No build step is needed.
+## How to run it
+
+You need [Node.js](https://nodejs.org) installed.
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Then open:
+
+- **Dashboard:** http://localhost:3000/dashboard.html
+- **API:** http://localhost:3000/api/tasks
+
+The Express server also serves the `frontend` folder, so one command runs everything.
+You can also open `frontend/dashboard.html` another way (for example with Live Server). The dashboard then talks to the backend on port 3000 automatically.
+
+`npm run dev` restarts the server whenever you change `server.js`.
+
+## API documentation
+
+| Method | Endpoint         | Purpose                                      |
+|--------|------------------|----------------------------------------------|
+| GET    | `/api/tasks`     | Get all tasks                                |
+| GET    | `/api/tasks/:id` | Get one task                                 |
+| PUT    | `/api/tasks/:id` | Update a task's status                       |
+| POST   | `/api/reset`     | Restore the starting tasks (for testing)     |
+| GET    | `/api/health`    | Check that the backend is running            |
+
+### GET /api/tasks
+Returns every task as a JSON array. The dashboard calls this to build the task cards, the progress bar and the filters.
+
+```json
+[
+  {
+    "id": 1,
+    "title": "Build the TechBridge Homepage",
+    "description": "Create the first version of the TechBridge website using HTML and CSS.",
+    "status": "completed",
+    "day": 1,
+    "difficulty": "Beginner"
+  }
+]
+```
+
+### GET /api/tasks/:id
+Returns one task, for example `GET /api/tasks/3`. The **View Task** button uses it.
+
+- `200` the task
+- `400` the id is not a whole number (`/api/tasks/abc`)
+- `404` there is no task with that id
+
+### PUT /api/tasks/:id
+Updates the status of a task. The **Mark as Completed** and **Undo** buttons use it.
+
+Request body:
+
+```json
+{ "status": "completed" }
+```
+
+`status` must be `completed`, `in-progress` or `not-started`. The server returns the updated task.
+To keep one task in progress, the server also moves the next *Not Started* task to *In Progress* when no task is in progress.
+
+- `200` the updated task
+- `400` the status is missing or not allowed, or the body is not valid JSON
+- `404` there is no task with that id
+
+### POST /api/reset
+Puts all tasks back to the values in `tasks.json`. The **Reset progress** button uses it.
+
+### GET /api/health
+Returns `{ "status": "ok" }`. The dashboard checks it every 5 seconds to show **Backend Status: Connected / Offline**.
+
+## HTTP methods used
+
+- **GET** retrieves information. `GET /api/tasks` means "give me the tasks".
+- **PUT** updates existing information. `PUT /api/tasks/3` means "update Task 3".
+- **POST** sends a request that changes something on the server. Here it resets the tasks.
+
+## How the dashboard uses the API
+
+1. `loadTasks()` calls `fetch('/api/tasks')` and shows **Loading tasks...** while it waits.
+2. The tasks that come back are used to draw the cards, the progress numbers and the filters.
+3. If the backend cannot be reached, the dashboard shows **Unable to load tasks. Please check your connection or try again.** with a **Try again** button. When the backend comes back, it recovers on its own.
+4. **View Task** calls `GET /api/tasks/:id` and shows the answer in a popup.
+5. **Mark as Completed** calls `PUT /api/tasks/:id`, then loads the tasks again so the status and progress match the backend.
+
+## Testing checklist
+
+1. Open the dashboard: the tasks load.
+2. Stop the backend (Ctrl+C): the dashboard shows an error and **Backend Status: Offline**.
+3. Start the backend again: the dashboard works again.
+4. Click **View Task**: the correct task appears.
+5. Click **Mark as Completed**: the status changes.
+6. The progress count and percentage update.
+7. The All / Completed / In Progress / Not Started filters still work.
+
+You can also test the API without the dashboard:
+
+```bash
+curl http://localhost:3000/api/tasks
+curl http://localhost:3000/api/tasks/3
+curl -X PUT http://localhost:3000/api/tasks/6 -H "Content-Type: application/json" -d '{"status":"completed"}'
+```
+
+## Notes
+
+- Task changes are kept **in memory**. Restarting the server brings the tasks back to the values in `tasks.json`. Storing them in a database (MongoDB, PostgreSQL, MySQL) is a possible next step.
+- The server allows requests from other origins (CORS), so the dashboard also works when the page is opened from a file or another local server.
+- If port 3000 is busy, start the server on another port, for example `PORT=4000 npm start`. The dashboard then needs to be opened from `http://localhost:4000`.
+- A static website host such as GitHub Pages cannot run the backend. To put the dashboard online, deploy the `backend` folder to a Node.js host.

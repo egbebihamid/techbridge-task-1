@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07100e" />
-    <meta name="description" content="Explore the TechBridge 30-day practical internship. Switch between the Data Analytics and Web Development tracks to see each 8-task journey." />
-    <title>Internship Roadmap | TechBridge</title>
+    <meta name="description" content="Explore practical Data Analytics and Web Development challenges. Filter by track or difficulty and open a challenge to see what it involves." />
+    <title>Challenge Hub | TechBridge</title>
     <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
     <script>
       (function () {
@@ -16,10 +16,8 @@
     </script>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
-
   <body>
     <div class="site-shell">
-
       <!-- TOP ANNOUNCEMENT BAR -->
       <div class="topline">
         <span class="topline-dot"></span>
@@ -52,8 +50,8 @@
             <a href="index.html#about">About</a>
             <!-- aria-current marks the page we are on (styled green) -->
             <a href="programs.html">Programs</a>
-            <a href="tasks.html" aria-current="page">Internship Roadmap</a>
-            <a href="challenges.html">Challenges</a>
+            <a href="tasks.html">Internship Roadmap</a>
+            <a href="challenges.html" aria-current="page">Challenges</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="index.html#community">Community</a>
             <a href="index.html#contact">Contact</a>
@@ -70,29 +68,27 @@
         </nav>
       </header>
 
-
       <main id="top">
-
         <!-- ====================================================
-             1. INTRODUCTION
+             1. TITLE + INTRODUCTION
              ==================================================== -->
         <section class="hero hero-compact container">
 
           <div class="hero-copy">
-            <div class="eyebrow"><span></span> TechBridge / Internship Roadmap</div>
+            <div class="eyebrow"><span></span> TechBridge / Challenges</div>
 
             <h1>
-              Two tracks.<br />
-              <em>One 30-day journey.</em>
+              TechBridge<br />
+              <em>Challenge Hub.</em>
             </h1>
 
             <p class="hero-text">
-              TechBridge offers a 30-Day Practical Internship in two tracks: Data Analytics and Web Development. Choose a track to see its complete 8-task journey, from the first task on Day 1 to the last on Day 26.
+              Explore practical challenges designed to help TechBridge interns apply their skills and gain real-world experience. Browse the Data Analytics and Web Development tracks, find a challenge at your level, then open it to see exactly what it involves.
             </p>
 
             <div class="hero-actions">
-              <a class="button button-primary" href="#roadmap">
-                Choose your track <span aria-hidden="true">↓</span>
+              <a class="button button-primary" href="#hub">
+                Browse challenges <span aria-hidden="true">↓</span>
               </a>
               <a class="text-link" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
                 Apply for the internship <span aria-hidden="true">↗</span>
@@ -100,99 +96,103 @@
             </div>
 
             <div class="hero-note">
-              <span aria-hidden="true">✓</span> Each track gets progressively more challenging.
+              <span aria-hidden="true">✓</span> Realistic challenges for every level, from Beginner to Advanced.
             </div>
           </div>
 
-          <div class="glance" aria-label="The internship at a glance">
+          <!-- How the hub works -->
+          <div class="glance" aria-label="How the Challenge Hub works">
             <div class="glance-row">
-              <span class="glance-num">30</span>
-              <span class="glance-label">days of practical internship</span>
+              <span class="glance-num">1</span>
+              <span class="glance-label">Filter by track or difficulty, or search for a challenge by name</span>
             </div>
             <div class="glance-row">
               <span class="glance-num">2</span>
-              <span class="glance-label">tracks to choose from: Data Analytics and Web Development</span>
+              <span class="glance-label">Select View Challenge on any card to open its details</span>
             </div>
             <div class="glance-row">
-              <span class="glance-num">8</span>
-              <span class="glance-label">tasks in each track, introduced from Day 1 to Day 26</span>
+              <span class="glance-num">3</span>
+              <span class="glance-label">See what to build, the skills and tools involved, and the expected result</span>
             </div>
           </div>
 
         </section>
 
         <!-- ====================================================
-             2. THE INTERACTIVE ROADMAP
-             The buttons below switch the track. script.js then
-             fills the 30-day line, the difficulty scale and the
-             8 task cards for the selected track.
+             2. THE CHALLENGE HUB
+             challenges.js draws the cards and handles the filters.
              ==================================================== -->
-        <section class="section container roadmap-section" id="roadmap">
+        <section class="section container hub-section" id="hub">
 
           <div class="section-heading-row">
             <div>
-              <div class="section-kicker">01 / Interactive roadmap</div>
+              <div class="section-kicker">01 / Challenges</div>
               <h2>
-                Choose your<br />
-                <span>track.</span>
+                Pick a<br />
+                <span>challenge.</span>
               </h2>
             </div>
             <p class="heading-aside">
-              Switch tracks any time.<br />
-              The page updates instantly.
+              Two tracks. Three difficulty levels.<br />
+              Filter, then open a challenge.
             </p>
           </div>
 
           <noscript>
             <p class="noscript-note">
-              Please turn on JavaScript to switch between the Data Analytics and Web Development tracks.
+              Please turn on JavaScript to browse, filter and open the challenges.
             </p>
           </noscript>
 
-          <!-- Track buttons -->
-          <div class="picker-label" id="picker-label">Choose Your Track</div>
-          <div class="track-tabs" role="tablist" aria-labelledby="picker-label">
+          <!-- FILTERS -->
+          <div class="hub-controls">
 
-            <button class="track-tab" type="button" role="tab" id="tab-data-analytics"
-                    data-track="data-analytics" aria-selected="false" aria-controls="roadmap-panel" tabindex="-1">
-              <span class="tab-num">Track 01</span>
-              <span class="tab-name">Data Analytics</span>
-              <span class="tab-desc">Working with data and extracting insights</span>
-              <span class="tab-state" aria-hidden="true">Viewing</span>
-            </button>
+            <div class="filter-row">
 
-            <button class="track-tab" type="button" role="tab" id="tab-web-development"
-                    data-track="web-development" aria-selected="false" aria-controls="roadmap-panel" tabindex="-1">
-              <span class="tab-num">Track 02</span>
-              <span class="tab-name">Web Development</span>
-              <span class="tab-desc">Designing and building websites and web applications</span>
-              <span class="tab-state" aria-hidden="true">Viewing</span>
-            </button>
+              <div class="filter-group" role="group" aria-labelledby="filter-track-label">
+                <span class="filter-label" id="filter-track-label">Track</span>
+                <div class="filter-buttons">
+                  <button class="filter-btn" type="button" data-filter="track" data-value="all" aria-pressed="true">All</button>
+                  <button class="filter-btn" type="button" data-filter="track" data-value="data-analytics" aria-pressed="false">Data Analytics</button>
+                  <button class="filter-btn" type="button" data-filter="track" data-value="web-development" aria-pressed="false">Web Development</button>
+                </div>
+              </div>
+
+              <div class="filter-group" role="group" aria-labelledby="filter-difficulty-label">
+                <span class="filter-label" id="filter-difficulty-label">Difficulty</span>
+                <div class="filter-buttons">
+                  <button class="filter-btn" type="button" data-filter="difficulty" data-value="all" aria-pressed="true">All</button>
+                  <button class="filter-btn" type="button" data-filter="difficulty" data-value="Beginner" aria-pressed="false">Beginner</button>
+                  <button class="filter-btn" type="button" data-filter="difficulty" data-value="Intermediate" aria-pressed="false">Intermediate</button>
+                  <button class="filter-btn" type="button" data-filter="difficulty" data-value="Advanced" aria-pressed="false">Advanced</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="hub-tools">
+              <div class="search-box">
+                <label class="sr-only" for="challenge-search">Search challenges by name</label>
+                <input type="search" id="challenge-search" placeholder="Search by challenge name" autocomplete="off" />
+              </div>
+              <button class="reset-btn" type="button" data-reset>Reset filters</button>
+              <p class="hub-count" id="hub-count" aria-live="polite"></p>
+            </div>
 
           </div>
 
-          <!-- Shows which track is on screen -->
-          <div class="viewing" aria-live="polite">
-            <span class="viewing-label">Currently Viewing</span>
-            <strong class="viewing-name" id="viewing-name"></strong>
-            <span class="viewing-summary" id="viewing-summary"></span>
-          </div>
+          <!-- CHALLENGE CARDS (filled by challenges.js) -->
+          <div class="challenge-grid" id="challenge-grid"></div>
 
-          <!-- Filled in by script.js -->
-          <div class="roadmap-panel" id="roadmap-panel" role="tabpanel">
-
-            <div class="panel-label">30-Day Practical Internship</div>
-            <div class="track" id="track"></div>
-
-            <div class="panel-label levels-title">Difficulty grows as you go</div>
-            <div class="levels" id="levels"></div>
-
-            <div class="panel-label tasks-label">The 8 tasks</div>
-            <ol class="task-list" id="task-list"></ol>
-
+          <!-- Shown when no challenge matches the filters -->
+          <div class="no-results" id="no-results" hidden>
+            <p class="no-results-title">No challenges found</p>
+            <p>Try a different track or difficulty, or clear the search box.</p>
+            <button class="button button-primary" type="button" data-reset>Reset filters</button>
           </div>
 
         </section>
+
 
         <!-- ====================================================
              3. CALL TO ACTION
@@ -204,7 +204,7 @@
               <div class="section-kicker">Next step</div>
               <h2>
                 Ready to take<br />
-                <span>the first step?</span>
+                <span>on the work?</span>
               </h2>
             </div>
 
@@ -219,16 +219,75 @@
 
               <div class="link-row">
                 <a class="text-link" href="index.html"><span aria-hidden="true">←</span> Back to homepage</a>
-                <a class="text-link" href="programs.html">See the programs <span aria-hidden="true">→</span></a>
-                <a class="text-link" href="challenges.html">Try a challenge <span aria-hidden="true">→</span></a>
-                <a class="text-link" href="dashboard.html">Open the dashboard <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="tasks.html">See the internship roadmap <span aria-hidden="true">→</span></a>
               </div>
             </div>
 
           </div>
         </section>
 
+
+        <!-- ====================================================
+             CHALLENGE POPUP (opened by "View Challenge")
+             A native <dialog>: it traps focus, closes with Esc,
+             and dims the page behind it.
+             ==================================================== -->
+        <dialog class="challenge-modal" id="challenge-modal" aria-labelledby="modal-title">
+          <div class="modal-inner">
+
+            <button class="modal-close" type="button" data-close aria-label="Close challenge details">
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div class="modal-meta">
+              <span class="track-badge" id="modal-badge"></span>
+              <span class="level-chip" id="modal-level"></span>
+              <span class="modal-time" id="modal-time"></span>
+            </div>
+
+            <h2 id="modal-title"></h2>
+            <p class="modal-lead" id="modal-lead"></p>
+
+            <div class="modal-block">
+              <h3>Objective</h3>
+              <p id="modal-objective"></p>
+            </div>
+
+            <div class="modal-columns">
+              <div class="modal-block">
+                <h3>Skills required</h3>
+                <ul class="tag-list" id="modal-skills"></ul>
+              </div>
+              <div class="modal-block">
+                <h3>Tools you may use</h3>
+                <ul class="tag-list" id="modal-tools"></ul>
+              </div>
+            </div>
+
+            <div class="modal-block">
+              <h3>What you need to produce</h3>
+              <ul class="produce-list" id="modal-produce"></ul>
+            </div>
+
+            <div class="modal-block modal-result">
+              <h3>Expected result</h3>
+              <p id="modal-outcome"></p>
+            </div>
+
+            <div class="modal-actions">
+              <a class="button button-primary" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+                Apply for the internship <span aria-hidden="true">↗</span>
+              </a>
+              <button class="text-link modal-back" type="button" data-close>
+                <span aria-hidden="true">←</span> Back to challenges
+              </button>
+            </div>
+
+          </div>
+        </dialog>
+
       </main>
+
 
       <!-- ======================================================
            FOOTER (same as the homepage, links point to index.html)
@@ -311,7 +370,7 @@
       })();
     </script>
 
-    <!-- The roadmap logic (track data, switching, drawing the page) -->
-    <script src="./js/script.js"></script>
+    <!-- The Challenge Hub logic (challenge data, filters, popup) -->
+    <script src="./js/challenges.js"></script>
   </body>
 </html>

@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "name": "techbridge-task-1",
+  "version": "1.0.0",
+  "description": "A small full-stack project for the TechBridge Web Development Internship.\r The **Intern Dashboard** from Task 6 now gets its tasks from a **REST API** built with **Node.js and Express**, instead of keeping them inside the JavaScript file.",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egbebihamid/techbridge-task-1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/egbebihamid/techbridge-task-1/issues"
+  },
+  "homepage": "https://github.com/egbebihamid/techbridge-task-1#readme"
+}

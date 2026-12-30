@@ -1,10 +1,3 @@
-// =====================================================
-// TechBridge Challenge Hub (Task 5)
-// Browse challenges, filter them by track and difficulty,
-// search by name, and open a popup with more information.
-// =====================================================
-
-
 // ---------- 1. DATA ----------
 // Every challenge is an OBJECT. All of them live in one ARRAY.
 // The page is drawn from this data, so adding a new challenge

@@ -1,10 +1,3 @@
-// =====================================================
-// TechBridge: Interactive Internship Roadmap (Task 4)
-// Lets visitors switch between the Data Analytics and
-// Web Development internship tracks without reloading.
-// =====================================================
-
-
 // ---------- 1. DATA ----------
 // Each track is an OBJECT. Its tasks are an ARRAY of OBJECTS.
 // All the task information lives here, so the page can be

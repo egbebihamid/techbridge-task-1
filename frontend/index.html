@@ -1,11 +1,21 @@
 <!doctype html>
 <html lang="en">
+
+  <!-- ==========================================================
+       HEAD: information about the page (not shown on the page itself)
+       ========================================================== -->
   <head>
     <meta charset="UTF-8" />
+    <!-- Makes the page scale properly on phones -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Colors the browser bar on mobile -->
     <meta name="theme-color" content="#07100e" />
+    <!-- Text shown in Google search results -->
     <meta name="description" content="TechBridge helps aspiring technologists build practical skills through focused learning and real project experience." />
+    <!-- Text shown on the browser tab -->
     <title>TechBridge | Bridging Learning to Real-World Experience</title>
+    <!-- Connects this page to the CSS file -->
+    <!-- Runs before the page paints, so there is no flash of the wrong theme -->
     <script>
       (function () {
         var saved = null;
@@ -16,10 +26,16 @@
     <link rel="icon" type="image/png" href="./assets/images/favicon.png" />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
+
+
+  <!-- ==========================================================
+       BODY: everything visible on the page
+       ========================================================== -->
   <body>
 
     <!-- Wrapper around the whole site (CSS class: .site-shell) -->
     <div class="site-shell">
+
 
       <!-- ======================================================
            1. TOP ANNOUNCEMENT BAR (green strip at the very top)
@@ -33,6 +49,7 @@
           Apply now <span aria-hidden="true">↗</span>
         </a>
       </div>
+
 
       <!-- ======================================================
            2. HEADER / NAVIGATION BAR
@@ -60,16 +77,17 @@
           <!-- Navigation links. The #about, #programs... links jump to
                the section that has the matching id further down. -->
           <div class="nav-links">
-             <a href="index.html">Home</a>
-            <a href="index.html#about">About</a>
-            <!-- aria-current marks the page we are on (styled green) -->
+            <a href="#about">About</a>
             <a href="programs.html">Programs</a>
             <a href="tasks.html">Internship Roadmap</a>
             <a href="challenges.html">Challenges</a>
-            <a href="dashboard.html" aria-current="page">Dashboard</a>
-            <a href="index.html#community">Community</a>
-            <a href="index.html#contact">Contact</a>
-            <a class="nav-cta" href="https://forms.gle/8EbdSy5ttGfLZfjv5" target="_blank" rel="noreferrer">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#community">Community</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-cta"
+               href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+               target="_blank"
+               rel="noreferrer">
               Apply for internship <span aria-hidden="true">↗</span>
             </a>
           </div>
