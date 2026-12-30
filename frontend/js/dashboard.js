@@ -36,7 +36,8 @@ const isLocalDev = location.protocol === 'file:' ||
 const API_BASE = (isLocalDev && location.port !== '3000') ? 'http://localhost:3000' : '';
 
 // How often the dashboard checks that the backend is still running (milliseconds)
-const healthCheckEvery = 5000;
+// Online, each check uses a little of the hosting plan, so it checks once a minute there.
+const healthCheckEvery = isLocalDev ? 5000 : 60000;
 
 // Pages on this website that belong to some of the tasks (frontend knowledge)
 const taskPages = {
