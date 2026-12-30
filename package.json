@@ -1,0 +1,9 @@
+{
+  "name": "techbridge-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependencies for the TechBridge API on Netlify (netlify/functions)",
+  "dependencies": {
+    "@netlify/database": "^2.0.6"
+  }
+}

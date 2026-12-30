@@ -48,6 +48,12 @@ You can also open `frontend/dashboard.html` another way (for example with Live S
 
 `npm run dev` restarts the server whenever you change `server.js`.
 
+## How it runs on Netlify
+
+- `netlify.toml` tells Netlify to publish the `frontend` folder, so `index.html` is found at the site's home address.
+- Netlify does not run `backend/server.js`. Online, `netlify/functions/api.mjs` provides the same API.
+- The online tasks are stored in Netlify Database. The table and starting tasks are created by the file in `netlify/database/migrations/`.
+
 ## API documentation
 
 | Method | Endpoint         | Purpose                                      |
